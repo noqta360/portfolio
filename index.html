@@ -455,23 +455,12 @@ html:not(.m) .frames img+img{display:none}
 
 
 
-/* phone in the social wall: an app-style feed that fills the whole screen */
-.fp-top{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;gap:4cqw;padding:15cqw 6cqw 4cqw;background:#000;color:#fff;direction:rtl}
-.fp-top b{margin-inline-end:auto;font-size:6.4cqw;font-weight:700}
-.fp-top svg,.fp-act svg,.fp-nav svg{width:7cqw;height:7cqw;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.fp-view{position:absolute;top:27cqw;bottom:16cqw;left:0;right:0;overflow:hidden;background:#000}
-.fp-feed{display:flex;flex-direction:column;will-change:transform}
-.fp-post{direction:rtl;color:#fff;padding-bottom:3cqw}
-.fp-post header{display:flex;align-items:center;gap:2.6cqw;padding:2.6cqw 4cqw}
-.fp-av{width:8.5cqw;height:8.5cqw;border-radius:50%;display:grid;place-items:center;font-size:3.8cqw;font-weight:700;color:#111;background:var(--lime,#D8F23A);box-shadow:0 0 0 .6cqw #000,0 0 0 1.2cqw #E1306C}
-.fp-post header b{font-size:4cqw;font-weight:600}
-.fp-post header i{margin-inline-start:auto;font-style:normal;font-size:3.6cqw;opacity:.8}
-.fp-post>img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.fp-act{display:flex;align-items:center;gap:4cqw;padding:3cqw 4cqw 1cqw}
-.fp-act span{flex:1}
-.fp-likes{margin:0;padding:0 4cqw;font-size:3.6cqw;font-weight:600}
-.fp-nav{position:absolute;bottom:0;left:0;right:0;z-index:4;height:16cqw;display:flex;align-items:flex-start;justify-content:space-around;padding-top:3.4cqw;background:#000;border-top:1px solid rgba(255,255,255,.12);direction:rtl}
-.fp-me{width:7cqw;height:7cqw;border-radius:50%;background:var(--lime,#D8F23A)}
+/* phone in the social wall: designs only, edge to edge, drifting upward without end */
+.fp-view{position:absolute;inset:0;overflow:hidden;background:#000}
+.fp-feed{display:flex;flex-direction:column;gap:1.6cqw;animation:fpScroll calc(var(--n)*4.2s) linear infinite;will-change:transform}
+.fp-feed img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;flex:none}
+@keyframes fpScroll{to{transform:translateY(calc(-50% - .8cqw))}}
+@media (prefers-reduced-motion:reduce){.fp-feed{animation:none}}
 
 /* ---------- profiles: presentation deck ---------- */
 .pf-stage{position:relative;display:grid;gap:26px;padding:100px 5vw 60px}
@@ -857,20 +846,8 @@ function render(){
   /* social: four drifting columns + a phone playing stories */
   $('[data-id=soFolder]').outerHTML=folder('t-silver','social',sheets('social'),'soFolder');
   const col=(c,dir,cl)=>`<div class="col ${dir} ${cl}">${WALL[cl].map(f=>`<div class="post">${img(SO+f+'.jpg',POSTS[f])}</div>`).join('')}</div>`;
-  const ICO={
-    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    chat:'<path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12zM20 20l-2.6-1.6"/>',
-    send:'<path d="M21 4L3 11l7 2.5L12.5 21z M10 13.5L21 4"/>',
-    save:'<path d="M6 3h12v18l-6-4.5L6 21z"/>',
-    home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
-    find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
-    add:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
-    play:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/>'};
-  const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
-  const LIKES=['١٬٢٤٨','٨٦٣','٢٬٠٥١','٩٧٤','١٬٥٣٠','٦٤٢','١٬١٠٧'];
-  const fpost=(f,i)=>{const n=POSTS[f];return `<article class="fp-post"><header><span class="fp-av">${esc(n.slice(0,1))}</span><b>${esc(n)}</b><i>•••</i></header><img src="${SO+f}.jpg" alt="${esc(n)}" loading="lazy"><div class="fp-act">${ic('heart')}${ic('chat')}${ic('send')}<span></span>${ic('save')}</div><p class="fp-likes">${LIKES[i%LIKES.length]} إعجاب</p></article>`};
-  const FEED=Object.keys(POSTS);
-  const phone=`<div class="col ph c3"><div class="phone" aria-hidden="true"><div class="screen"><div class="island"></div><div class="fp-top"><b>نقطة ٣٦٠</b>${ic('heart')}${ic('send')}</div><div class="fp-view"><div class="fp-feed" id="fpFeed">${FEED.map(fpost).join('')}${fpost(FEED[0],0)}</div></div><nav class="fp-nav">${ic('home')}${ic('find')}${ic('add')}${ic('play')}<span class="fp-me"></span></nav></div></div></div>`;
+  const FEED=Object.keys(POSTS),fimg=f=>`<img src="${SO+f}.jpg" alt="" loading="lazy">`;
+  const phone=`<div class="col ph c3"><div class="phone" aria-hidden="true"><div class="screen"><div class="island"></div><div class="fp-view"><div class="fp-feed" style="--n:${FEED.length}">${FEED.map(fimg).join('')}${FEED.map(fimg).join('')}</div></div></div></div></div>`;
   $('#soWall').innerHTML=col(0,'up','c1')+col(1,'dn','c2')+phone+col(2,'up','c4')+col(3,'dn','c5');
 
   /* dock */
@@ -1176,16 +1153,5 @@ if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el
 })();
 </script>
 
-<script>
-/* phone feed: glides from one post to the next and loops without a jump */
-(function(){
-  let i=0;
-  setInterval(()=>{const f=document.getElementById('fpFeed');if(!f||document.hidden)return;const posts=f.children,n=posts.length-1;
-    if(i>=n){f.style.transition='none';f.style.transform='translateY(0)';i=0;f.offsetHeight}
-    i++;const y=posts[i].offsetTop;f.style.transition='transform 1.1s cubic-bezier(.65,0,.35,1)';f.style.transform=`translateY(${-y}px)`;
-    if(i===n)setTimeout(()=>{f.style.transition='none';f.style.transform='translateY(0)';i=0},1200);
-  },3200);
-})();
-</script>
 </body>
 </html>
