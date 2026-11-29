@@ -519,6 +519,13 @@ html:not(.m) .frames img+img{display:none}
 @media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
   .m .pf-deck{overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
 }
+
+.pf-slide[hidden]{display:none!important}
+.pf-slide{background:#141416 linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%) 0 0/250% 100%;animation:pfShim 1.4s linear infinite}
+.pf-slide img:not([src]){visibility:hidden}
+@keyframes pfShim{to{background-position:-250% 0}}
+.m .pf-slide{will-change:auto}
+.pf-slide.ld{animation:none;background:#141416}
 /* ---------- lightbox (tap any work to enlarge) ---------- */
 .zoomable{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:9999;background:#0b0b0c;display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -852,13 +859,13 @@ function render(){
 
   /* profiles: one presentation deck — every profile's chosen pages in a row, with a tab per profile */
   let si=0;
-  $('#pfDeck').innerHTML=PROS.map((P,j)=>P.pages.map((src,i)=>`<figure class="pf-slide" data-pf="${j}" data-pg="${i}" data-i="${si++}" style="--ar:${P.ar}">${img(src,`${P.nEn} — ${i+1}`)}</figure>`).join('')).join('');
+  $('#pfDeck').innerHTML=PROS.map((P,j)=>P.pages.map((src,i)=>`<figure class="pf-slide" data-pf="${j}" data-pg="${i}" data-i="${si++}" style="--ar:${P.ar}"><img data-src="${esc(src)}" onload="this.parentNode.classList.add('ld')" alt="${esc(P.nEn+' — '+(i+1))}" decoding="async"></figure>`).join('')).join('');
   $('#pfTabs').innerHTML=PROS.map((P,j)=>`<button class="pf-tab" type="button" role="tab" data-pf="${j}"><span class="pf-th" style="--ar:${P.ar}"><img src="${esc(P.pages[0])}" alt="" loading="lazy"></span><span class="pf-tx"><b data-en="${P.nEn}">${P.n}</b><small><span data-en="${P.se}">${P.s}</span> · <span data-en="${P.pg} pages">${fa(P.pg)} صفحة</span></small></span></button>`).join('');
 
   /* social: four drifting columns + a phone playing stories */
   $('[data-id=soFolder]').outerHTML=folder('t-silver','social',sheets('social'),'soFolder');
-  const col=(c,dir,cl)=>`<div class="col ${dir} ${cl}">${WALL[cl].map(f=>`<div class="post">${img(SO+f+'.jpg',POSTS[f])}</div>`).join('')}</div>`;
-  const FEED=Object.keys(POSTS),fimg=f=>`<img src="${SO+f}.jpg" alt="" loading="lazy">`;
+  const col=(c,dir,cl)=>`<div class="col ${dir} ${cl}">${WALL[cl].map(f=>`<div class="post"><img src="${SO}sm/${f}.jpg" data-full="${SO+f}.jpg" alt="${esc(POSTS[f])}" loading="lazy" decoding="async"></div>`).join('')}</div>`;
+  const FEED=Object.keys(POSTS),fimg=f=>`<img src="${SO}sm/${f}.jpg" alt="" decoding="async">`;
   const phone=`<div class="col ph c3"><div class="phone" aria-hidden="true"><div class="screen"><div class="island"></div><div class="fp-view"><div class="fp-feed" style="--n:${FEED.length}">${FEED.map(fimg).join('')}${FEED.map(fimg).join('')}</div></div></div></div></div>`;
   $('#soWall').innerHTML=col(0,'up','c1')+col(1,'dn','c2')+phone+col(2,'up','c4')+col(3,'dn','c5');
 
@@ -981,6 +988,9 @@ function build(){
       slides.forEach((el,i)=>{
         const d=pos[i]-p,a=Math.abs(d),s=Math.sign(d),a1=Math.min(a,1),a2=Math.max(a-1,0);
         if(a<bd){bd=a;best=i}
+        const near=a<3.6;if(el.hidden===near)el.hidden=!near;const im=el.firstElementChild;
+        if(a<4.5&&!im.getAttribute('src'))im.src=im.dataset.src;else if(a>9&&im.getAttribute('src'))im.removeAttribute('src');
+        if(!near)return;
         if(V){
           const y=s*Hh*(1.02*a1+.42*a2),z=-(120*a1+60*a2),rx=-s*16*a1,sc=1-.14*a1-.05*a2;
           el.style.transform=`translate3d(0,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
@@ -1146,7 +1156,7 @@ if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el
   document.body.appendChild(lb);
   const im=lb.querySelector('.lb-stage img'),st=lb.querySelector('.lb-stage'),t=lb.querySelector('.lb-t'),c=lb.querySelector('.lb-c');
   let list=[],k=0;
-  function show(){const el=list[k];im.src=el.currentSrc||el.src;im.alt=el.alt||'';t.textContent=el.alt||'';c.textContent=list.length>1?(k+1)+' / '+list.length:'';lb.querySelector('.lb-nav').style.visibility=list.length>1?'visible':'hidden';st.classList.remove('big');st.scrollTo(0,0)}
+  function show(){const el=list[k];im.src=el.dataset.full||el.dataset.src||el.currentSrc||el.src;im.alt=el.alt||'';t.textContent=el.alt||'';c.textContent=list.length>1?(k+1)+' / '+list.length:'';lb.querySelector('.lb-nav').style.visibility=list.length>1?'visible':'hidden';st.classList.remove('big');st.scrollTo(0,0)}
   function open(el){const sl=el.closest('.pf-slide');if(el.closest('.so-wall')){const seen=new Set();list=[...document.querySelectorAll('.so-wall .post img')].filter(i=>i.offsetParent&&!seen.has(i.src)&&seen.add(i.src));k=Math.max(0,list.findIndex(i=>i.src===el.src));show();lb.classList.add('on');try{typeof lenis!=='undefined'&&lenis&&lenis.stop()}catch(e){}document.documentElement.style.overflow='hidden';return}const g=el.closest('.idc,.win')||el.parentNode;list=sl?[...document.querySelectorAll('.pf-slide[data-pf="'+sl.dataset.pf+'"] img')]:[...g.querySelectorAll('img')].filter(i=>!i.closest('.idc-brand')||i.classList.contains('idc-cov'));if(!list.length)list=[el];k=Math.max(0,list.indexOf(el));show();lb.classList.add('on');try{typeof lenis!=='undefined'&&lenis&&lenis.stop()}catch(e){}document.documentElement.style.overflow='hidden'}
   function close(){lb.classList.remove('on');document.documentElement.style.overflow='';try{typeof lenis!=='undefined'&&lenis&&lenis.start()}catch(e){}}
   function go(d){k=(k+d+list.length)%list.length;show()}
