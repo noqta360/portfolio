@@ -515,6 +515,10 @@ html:not(.m) .frames img+img{display:none}
   .pf-cap{font-size:13px}
 }
 
+
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  .m .pf-deck{overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+}
 /* ---------- lightbox (tap any work to enlarge) ---------- */
 .zoomable{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:9999;background:#0b0b0c;display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -967,7 +971,7 @@ function build(){
   {
     const stage=$('#profiles .pf-stage'),deck=$('#pfDeck'),slides=$$('.pf-slide',deck),tabs=$$('.pf-tab'),cap=$('#pfCap'),bar=$('#pfBar');
     const N=slides.length,pos=slides.map((el,i)=>i+(+el.dataset.pf)*.6),last=pos[N-1];
-    const narrow=()=>innerWidth<=700;
+    const narrow=()=>innerWidth<=700||(innerWidth<=1100&&innerHeight>innerWidth*1.15); /* phones and portrait tablets: vertical deck */
     const size=()=>{const w=deck.clientWidth,h=deck.clientHeight;deck.style.setProperty('--h',Math.min(narrow()?h*.42:h*.92,w*(narrow()?.92:.6)/1.7778)+'px')};
     size();
     const pr={p:0};let shown=-1;
