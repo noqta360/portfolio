@@ -749,13 +749,14 @@ const SO='assets/social/';
 const POSTS={
  'dph-kidney':'dph','dph-heart':'dph','bft-offrez':'BFT','bft-coton':'BFT','bft-doux':'BFT',
  'nov-1200':'نوفيرس','nov-pebble':'نوفيرس','nov-x3':'نوفيرس','saf-jameed':'الصفصاف','saf-makdous':'الصفصاف',
- 'con-brick':'كونسيرا','con-puzzle':'كونسيرا','sij-cbahi':'سجام','sij-floss':'سجام'};
+ 'con-brick':'كونسيرا','con-puzzle':'كونسيرا','sij-cbahi':'سجام','sij-floss':'سجام',
+ 'mc-myth':'Master Cars','mc-suv':'Master Cars'};
 /* ترتيب الأعمدة: c2 و c4 تظهر على الجوال أيضًا، فكل تصميم فيهما يظهر مرة واحدة */
 const WALL={
- c1:['nov-pebble','dph-kidney','saf-makdous','con-puzzle','bft-offrez','sij-cbahi'],
- c2:['dph-kidney','bft-offrez','nov-1200','saf-jameed','con-brick','sij-floss'],
- c4:['bft-doux','sij-cbahi','dph-heart','con-puzzle','nov-x3','saf-makdous'],
- c5:['bft-coton','dph-heart','sij-floss','saf-jameed','bft-doux','nov-1200']};
+ c1:['nov-pebble','dph-heart','sij-floss','saf-jameed','nov-x3','bft-coton'],
+ c2:['dph-kidney','bft-offrez','nov-1200','saf-jameed','con-brick','mc-myth'],
+ c4:['bft-doux','sij-cbahi','dph-heart','con-puzzle','mc-suv','saf-makdous'],
+ c5:['mc-suv','con-brick','bft-offrez','sij-cbahi','nov-1200','mc-myth']};
 
 /* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
