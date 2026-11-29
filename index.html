@@ -451,6 +451,56 @@ html:not(.m) .frames img+img{display:none}
   .foot-bot{flex-direction:column}
 }
 
+
+/* ---------- profiles: presentation deck ---------- */
+.pf-stage{position:relative;display:grid;gap:26px;padding:100px 5vw 60px}
+.pf-head{justify-items:center;text-align:center}
+.pf-deck{position:relative;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 24px}
+.pf-slide{position:relative;flex:none;margin:0;width:min(82vw,900px);aspect-ratio:var(--ar);border-radius:12px;overflow:hidden;background:#141416;scroll-snap-align:center;box-shadow:0 40px 70px -34px rgba(17,17,19,.55),0 0 0 1px rgba(17,17,19,.06)}
+.pf-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pf-slide::after{content:"";position:absolute;inset:0;background:#0b0b0c;opacity:var(--dim,0);pointer-events:none;transition:opacity .2s}
+.pf-foot{display:grid;gap:16px;justify-items:center}
+.pf-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pf-tab{display:flex;align-items:center;gap:12px;padding:7px 16px 7px 7px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:start;cursor:pointer;box-shadow:0 0 0 1px var(--line),0 10px 24px -18px rgba(17,17,19,.5);opacity:.62;transition:opacity .3s,box-shadow .3s,transform .3s}
+[dir=rtl] .pf-tab{padding:7px 7px 7px 16px}
+.pf-tab:hover{opacity:.9}
+.pf-tab.on{opacity:1;box-shadow:0 0 0 2px var(--ink),0 14px 30px -16px rgba(17,17,19,.55);transform:translateY(-2px)}
+.pf-th{width:78px;aspect-ratio:var(--ar);border-radius:8px;overflow:hidden;background:#141416;flex:none}
+.pf-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-tx{display:grid;gap:2px;line-height:1.3}
+.pf-tx b{font-size:15px;font-weight:600}
+.pf-tx small{font-size:12.5px;color:#6B6E75}
+.pf-meta{display:grid;justify-items:center;gap:10px;width:min(420px,80vw)}
+.pf-cap{font-size:14px;font-weight:500;color:#4A4D54;min-height:1.4em}
+.pf-bar{display:none;width:100%;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
+.pf-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:right}
+[dir=ltr] .pf-bar i{transform-origin:left}
+.m .pf-stage{height:100vh;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,2vh,22px);padding:84px 4vw 104px}
+.m .pf-head{gap:8px}
+.m .pf-head h2{font-size:clamp(30px,3.4vw,48px)}
+.m .pf-head p{display:none}
+.m .pf-deck{display:block;overflow:visible;padding:0;perspective:1800px;perspective-origin:50% 50%;pointer-events:none}
+.m .pf-slide{pointer-events:auto}
+.m .pf-slide{position:absolute;left:50%;top:50%;height:var(--h,300px);width:calc(var(--h,300px)*var(--ar));margin:calc(var(--h,300px)/-2) 0 0 calc(var(--h,300px)*var(--ar)/-2);will-change:transform,opacity;cursor:pointer;box-shadow:0 50px 80px -38px rgba(17,17,19,.6),0 0 0 1px rgba(17,17,19,.06)}
+.m .pf-slide.on{cursor:zoom-in}
+.m .pf-bar{display:block}
+@media (max-width:700px){
+  .pf-stage{padding:80px 4vw 50px}
+  .m .pf-stage{padding:66px 0 96px;gap:12px}
+  .m .pf-head h2{font-size:30px}
+  .m .pf-head .mf{display:none}
+  .m .pf-deck{overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+  .pf-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:100%;padding:4px 4vw 6px;scroll-snap-type:x proximity}
+  .pf-tabs::-webkit-scrollbar{display:none}
+  .pf-tab{flex:none;scroll-snap-align:center;gap:9px;padding:5px 12px 5px 5px;border-radius:13px}
+  [dir=rtl] .pf-tab{padding:5px 5px 5px 12px}
+  .pf-th{width:54px;border-radius:6px}
+  .pf-tx b{font-size:14px}
+  .pf-tx small{font-size:11.5px}
+  .pf-meta{width:78vw}
+  .pf-cap{font-size:13px}
+}
+
 /* ---------- lightbox (tap any work to enlarge) ---------- */
 .zoomable{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:9999;background:#0b0b0c;display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -540,21 +590,17 @@ html:not(.m) .frames img+img{display:none}
 
 <!-- ====== 3. COMPANY PROFILES ====== -->
 <section id="profiles" class="sec s-pro" data-sec="profiles" data-tone="light" data-title="الملفات التعريفية" data-title-en="Company profiles">
-  <div class="pr-stage">
-    <div class="sh">
+  <div class="pf-stage">
+    <div class="sh pf-head">
       <span data-mf="t-graph"></span>
       <h2 data-en="Company profiles">الملفات التعريفية</h2>
       <p data-en="Profiles that tell a company's story in a composed visual language, ready to print, send and present.">ملفات تعريفية تروي قصة الشركة بلغة بصرية رصينة، جاهزة للطباعة والإرسال والعرض.</p>
-      <span class="cnt" data-cnt="profiles"></span>
     </div>
-    <div class="pr-scene">
-      <div data-folder="t-graph profiles" data-id="prFolder"></div>
-      <p class="pr-cap" id="prCap" aria-live="polite"></p>
+    <div class="pf-deck" id="pfDeck" aria-live="polite"></div>
+    <div class="pf-foot">
+      <div class="pf-tabs" id="pfTabs" role="tablist"></div>
+      <div class="pf-meta"><span class="pf-cap" id="pfCap"></span><span class="pf-bar"><i id="pfBar"></i></span></div>
     </div>
-  </div>
-  <div class="pr-shelf">
-    <h3 data-en="More profiles">ملفات تعريفية أخرى</h3>
-    <div class="covers" id="covers"></div>
   </div>
 </section>
 
@@ -666,13 +712,13 @@ const WEBS=[
   tags:['قائمة تفاعلية','الطلب المباشر','تصوير المنتجات'],tagsEn:['Interactive menu','Direct ordering','Food photography'],
   cards:['المقبلات','المشاوي','الحلويات'],stats:[['+٦٠','طبقًا'],['٢','فرعان'],['١٢ ظهرًا','حتى منتصف الليل']],band:'احجز طاولتك'}
 ];
-const PRO={n:'حديد نور',nEn:'Nuor Steel',l:'NUOR STEEL',a:'#0B4F4A',b:'#F3EEE3',x:'#D9A441',m:'arch',ar:16/9,
-  pages:Array.from({length:16},(_,i)=>`assets/nuor/p-${String(i+1).padStart(2,'0')}.jpg`) /* صفحات الملف بالترتيب؛ ar نسبة عرض الصفحة إلى ارتفاعها */};
-const COVERS=[
- {n:'نخبة الطبية',s:'طبي',se:'Medical',pg:20,a:'#0E6E8C',b:'#F1F7F9',x:'#9FE0EE',m:'ring',v:1,img:''},
- {n:'سنابل للأغذية',s:'أغذية',se:'Food',pg:16,a:'#E3A33B',b:'#2B1B14',x:'#FFF4DF',m:'drop',v:2,img:''},
- {n:'حديد الشمال',s:'صناعة',se:'Industry',pg:28,a:'#1D1D1F',b:'#EDEDEF',x:'#F2541B',m:'bars',v:3,img:''},
- {n:'رؤى للاستشارات',s:'استشارات',se:'Consulting',pg:24,a:'#3B0764',b:'#F3E8FF',x:'#C489FF',m:'star',v:4,img:''}
+/* الملفات التعريفية: أضف ملفًا جديدًا بنفس الشكل؛ pages صور الصفحات المختارة بالترتيب، pg عدد صفحات الملف الكامل، ar نسبة عرض الصفحة إلى ارتفاعها */
+const PRO_DIR='assets/pro/';
+const PROS=[
+ {n:'GIANT',nEn:'GIANT',s:'دراجات هوائية',se:'Bicycles',pg:20,ar:16/9,pages:Array.from({length:8},(_,i)=>`${PRO_DIR}giant/p${String(i+1).padStart(2,'0')}.jpg`)},
+ {n:'حديد نور',nEn:'Nuor Steel',s:'صناعة الحديد',se:'Steel industry',pg:16,ar:16/9,pages:[1,2,4,5,6,8,12,14].map(i=>`assets/nuor/p-${String(i).padStart(2,'0')}.jpg`)},
+ {n:'كونسيرا',nEn:'Consera',s:'مقاولات وتشطيب',se:'Contracting & fit-out',pg:27,ar:16/9,pages:Array.from({length:8},(_,i)=>`${PRO_DIR}consera/p${String(i+1).padStart(2,'0')}.jpg`)},
+ {n:'Tersane Istanbul',nEn:'Tersane Istanbul',s:'تطوير عقاري',se:'Real estate development',pg:57,ar:1.5,pages:Array.from({length:8},(_,i)=>`${PRO_DIR}tersane/p${String(i+1).padStart(2,'0')}.jpg`)}
 ];
 const BR=[
  {n:'قهوة سراج',a:'#2B1B14',b:'#F0D9B5',x:'#D08A3A',m:'drop',sc:'orbs',l:['صباحك يبدأ هنا','تحميص اليوم','قهوة مختصة بنكهة محلية']},
@@ -722,14 +768,14 @@ function scene(k,a,b,x){
 const ph=(k,a,b,x)=>`<div class="ph">${scene(k,a,b,x)}</div>`;
 const sy=(p,dark)=>p.symL?`<img class="sym" src="${esc(dark?p.symD:p.symL)}" alt="">`:mark(p.m);
 const img=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy">`;
-const CN={identity:[IDS.length,'مشاريع','مشروعًا','projects'],websites:[WEBS.length,'مواقع','موقعًا','websites'],profiles:[COVERS.length+1,'ملفات','ملفًا','profiles'],social:[0,'تصاميم','تصميمًا','designs']};
+const CN={identity:[IDS.length,'مشاريع','مشروعًا','projects'],websites:[WEBS.length,'مواقع','موقعًا','websites'],profiles:[PROS.length,'ملفات','ملفًا','profiles'],social:[0,'تصاميم','تصميمًا','designs']};
 const cntAr=k=>{const[n,p,s]=CN[k];return n===1?'عمل واحد':n===2?'عملان':`${fa(n)} ${n<=10?p:s}`};
 
 /* ---------- render ---------- */
 function sheets(k){
   if(k==='identity')return IDS.slice(0,3).map(p=>`<div class="sheet" style="background:${p.bg}"><div class="sh-mini">${brandImg(p,'sh-img')}</div></div>`).join('');
   if(k==='websites')return WEBS.slice(0,3).map(w=>`<div class="sheet"><div style="height:16%;background:${w.c2}"></div><div style="height:46%;background:${w.c1}"></div></div>`).join('');
-  if(k==='profiles')return COVERS.slice(0,3).map(c=>`<div class="sheet" style="background:${c.b}"><div style="height:55%;background:${c.a}"></div></div>`).join('');
+  if(k==='profiles')return PROS.slice(0,3).map(c=>`<div class="sheet" style="background:#111 url('${esc(c.pages[0])}') center/cover"></div>`).join('');
   return BR.slice(0,3).map(b=>`<div class="sheet" style="background:${b.a}"><div class="sh-mini" style="color:${b.x}">${mark(b.m)}</div></div>`).join('').replace(/<svg /g,'<svg style="width:40%" ');
 }
 const brandImg=(p,c)=>p.cover?`<img class="${c} cv-fill" src="${esc(p.cover)}" alt="">`:`<img class="${c}" src="${esc(p.logo)}" alt="">`;
@@ -767,12 +813,10 @@ function render(){
   $('#webCaps').innerHTML=WEBS.map((w,i)=>`<div class="cap" style="order:${i*2}"><span class="cap-sec" data-en="${w.se}">${w.s}</span><h3>${w.n}</h3><p data-en="${esc(w.descEn)}">${w.desc}</p><ul class="tags">${w.tags.map((t,j)=>`<li data-en="${w.tagsEn[j]}">${t}</li>`).join('')}</ul>${w.url?`<a class="visit" href="${esc(w.url)}"><span data-en="Visit site">زيارة الموقع</span>${ARR}</a>`:`<span class="visit" aria-disabled="true"><span data-en="Visit site">زيارة الموقع</span>${ARR}</span>`}</div>`).join('');
   $('#webWins').innerHTML=WEBS.map((w,i)=>`<article class="win" style="order:${i*2+1}" aria-label="${w.n}"><div class="win-bar"><span class="tl"><i></i><i></i><i></i></span><span class="url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>${w.d}</span></div><div class="win-view">${w.frames?`<div class="frames">${w.frames.map(f=>img(f,w.n)).join('')}</div>`:w.shot?img(w.shot,w.n):site(w)}</div></article>`).join('');
 
-  /* profiles: the book inside the graphite folder */
-  const FLIP=PRO.pages.length>1&&PRO.ar>1;
-  $('[data-id=prFolder]').outerHTML=folder('t-graph','profiles',FLIP?flipBook():book(),'prFolder');
-  const caps=[['الغلاف','Cover'],['من نحن','About'],['خدماتنا','Services'],['مشاريعنا','Projects'],['شركاؤنا والتواصل','Partners & contact']];
-  $('#prCap').innerHTML=FLIP?'<span id="prCapT"></span>':caps.map(([a,e])=>`<span data-en="${e}">${a}</span>`).join('');
-  $('#covers').innerHTML=COVERS.map(c=>`<figure class="cover"><div class="cv">${c.img?img(c.img,c.n):cover(c)}</div><figcaption><b>${c.n}</b><span><span data-en="${c.se}">${c.s}</span> · <span data-en="${c.pg} pages">${fa(c.pg)} صفحة</span></span></figcaption></figure>`).join('');
+  /* profiles: one presentation deck — every profile's chosen pages in a row, with a tab per profile */
+  let si=0;
+  $('#pfDeck').innerHTML=PROS.map((P,j)=>P.pages.map((src,i)=>`<figure class="pf-slide" data-pf="${j}" data-pg="${i}" data-i="${si++}" style="--ar:${P.ar}">${img(src,`${P.nEn} — ${i+1}`)}</figure>`).join('')).join('');
+  $('#pfTabs').innerHTML=PROS.map((P,j)=>`<button class="pf-tab" type="button" role="tab" data-pf="${j}"><span class="pf-th" style="--ar:${P.ar}"><img src="${esc(P.pages[0])}" alt="" loading="lazy"></span><span class="pf-tx"><b data-en="${P.nEn}">${P.n}</b><small><span data-en="${P.se}">${P.s}</span> · <span data-en="${P.pg} pages">${fa(P.pg)} صفحة</span></small></span></button>`).join('');
 
   /* social: four drifting columns + a phone playing stories */
   $('[data-id=soFolder]').outerHTML=folder('t-silver','social',sheets('social'),'soFolder');
@@ -800,32 +844,6 @@ function site(w){
   </div>`;
 }
 
-function pg(i){
-  const P=PRO;
-  if(P.pages[i])return img(P.pages[i],P.n);
-  const no=n=>`<span class="pg-no">${fa(n)}</span>`;
-  switch(i){
-    case 0:return `<div class="pg cvr"><span class="cvr-mark">${mark(P.m)}</span><div><small>الملف التعريفي ٢٠٢٦</small><h6>${P.n}</h6><div class="en">${P.l}</div></div>${ph('city',P.a,P.b,P.x)}</div>`;
-    case 1:return `<div class="pg"><span class="lab">من نحن</span><h6>نبني بثقة منذ عام ٢٠٠٨</h6><p>شركة سعودية متخصصة في تنفيذ المشاريع السكنية والتجارية، تجمع بين الخبرة الهندسية والالتزام بالجودة والمواعيد.</p><p>نعمل مع فريق من المهندسين والفنيين المؤهلين لتسليم كل مشروع كما خُطط له.</p>${ph('dunes',P.a,P.b,P.x)}${no(2)}</div>`;
-    case 2:return `<div class="pg full">${ph('city',P.a,'#E9E2D3',P.x)}<p class="pg-capt">برج الواحة — الرياض</p></div>`;
-    case 3:return `<div class="pg"><span class="lab">خدماتنا</span><h6>من التصميم إلى التسليم</h6><div class="svc">${['إدارة المشاريع','الإنشاءات','التشطيبات','البنية التحتية','الصيانة','الاستشارات'].map(s=>`<div><i>${mark(P.m)}</i><b>${s}</b><span>وصف مختصر للخدمة.</span></div>`).join('')}</div>${no(4)}</div>`;
-    case 4:return `<div class="pg full">${ph('arches',P.a,P.b,P.x)}<p class="pg-capt">الجودة التزام في كل تفصيلة</p></div>`;
-    case 5:return `<div class="pg"><span class="lab">مشاريعنا</span><h6>مشاريع نفخر بها</h6><div class="prj">${[['city','مجمع الندى'],['arches','مركز الروضة'],['dunes','مستودعات الشرق'],['orbs','فيلا الملقا']].map(([s,t])=>`<div>${ph(s,P.a,P.b,P.x)}<span>${t}</span></div>`).join('')}</div>${no(6)}</div>`;
-    case 6:return `<div class="pg num"><span class="lab">بالأرقام</span>${[['+١٢٠','مشروعًا منجزًا'],['+١٨','عامًا من الخبرة'],['+٤٠٠','موظف وفني']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
-    case 7:return `<div class="pg"><span class="lab">شركاؤنا</span><h6>شركاء النجاح</h6><div class="cli">${['ring','star','bars','drop','wave','arch','star','ring','bars'].map(m=>`<span>${mark(m)}</span>`).join('')}</div><p>نعتز بثقة جهات حكومية وخاصة في أنحاء المملكة.</p>${no(8)}</div>`;
-    default:return `<div class="pg cvr"><span class="cvr-mark">${mark(P.m)}</span><div><span class="lab">تواصل معنا</span><h6>لنبنِ مشروعك القادم</h6><p>الرياض، المملكة العربية السعودية</p><p>info@ufuq.sa · ٩٢٠٠٠٠٠٠٠</p></div><span></span></div>`;
-  }
-}
-function book(){
-  const st=`--a:${PRO.a};--b:${PRO.b};--x:${PRO.x}`;
-  let s=`<div class="book" id="book" style="${st}"><div class="base"><div class="face">${pg(8)}</div></div>`;
-  for(let i=0;i<4;i++)s+=`<div class="leaf" style="z-index:${10-i}"><div class="face fr${i?'':' cv'}">${pg(i*2===0?0:i*2)}</div><div class="face bk">${pg(i*2+1)}</div></div>`;
-  return s+'</div>';
-}
-function flipBook(){
-  const P=PRO,n=P.pages.length;
-  return `<div class="flip" id="book" style="--ar:${P.ar}"><span class="edge e2"></span><span class="edge e1"></span>${P.pages.map((src,i)=>`<div class="fp" style="z-index:${n-i+2}">${img(src,`${P.nEn} — ${i+1}`)}</div>`).join('')}<span class="wire"></span></div>`;
-}
 function cover(c){
   const st=`style="--a:${c.a};--b:${c.b};--x:${c.x}"`;
   if(c.v===1)return `<div class="cvx" ${st}><span class="mkk">${mark(c.m)}</span><div><small>الملف التعريفي</small><h4>${c.n}</h4></div></div>`;
@@ -911,48 +929,50 @@ function build(){
     ScrollTrigger.create({animation:tl,trigger:stage,start:'top top',end:()=>'+='+vh()*.52*tl.duration(),pin:true,scrub:1,invalidateOnRefresh:true});
   }
 
-  /* 3 — profiles: a profile rises out of the folder and opens, page after page */
+  /* 3 — profiles: a presentation deck — pages glide in 3D, the open page stays flat and large */
   {
-    const stage=$('#profiles .pr-stage'),f=$('#prFolder'),fr=$('.f-front',f),bk=$('.f-back',f),book=$('#book');
-    const tl=gsap.timeline({paused:true});
-    let k=0.5;
-    if(book.classList.contains('flip')){
-      /* landscape profile: wire-bound pages that lift up toward the viewer, one by one */
-      const pages=$$('.fp',book),n=pages.length,cap=$('#prCapT'),mids=[];
-      const s0=()=>Math.min(.5,f.offsetWidth*.78/book.offsetWidth);
-      gsap.set(pages,{transformPerspective:1700,transformOrigin:'50% 0%'});
-      tl.to(fr,{rotateX:-58,duration:.5,ease:'power2.out'})
-        .fromTo(book,{y:()=>-f.offsetHeight*.05,scale:s0},{y:()=>-f.offsetHeight*.42,duration:.8,ease:'power2.out'},'<.15')
-        .to([bk,fr],{y:()=>vh()*.6,opacity:0,duration:.8,ease:'power2.in'},'>-0.2')
-        .to(book,{y:0,scale:1,duration:1,ease:'power2.inOut'},'<.1');
-      pages.slice(0,-1).forEach(pg=>{tl.to(pg,{rotateX:100,duration:1,ease:'power1.in'},'+=.25');mids.push(tl.duration()-.42)});
-      tl.to({},{duration:.5});
-      let last=-1;
-      const upd=()=>{const t=tl.time();let i=0;for(const m of mids)if(t>=m)i++;if(i!==last){last=i;cap.textContent=lang==='en'?`${PRO.nEn} — page ${i+1} of ${n}`:`${PRO.n} — صفحة ${fa(i+1)} من ${fa(n)}`}};
-      tl.eventCallback('onUpdate',upd);upd();
-      k=.36;
-    }else{
-      const leaves=$$('.leaf',book),caps=$$('#prCap span'),pw=()=>book.offsetWidth/2;
-      gsap.set(leaves,{transformPerspective:2600,transformOrigin:'100% 50%'});
-      gsap.set(caps,{opacity:0});
-      tl.to(fr,{rotateX:-58,duration:.5,ease:'power2.out'})
-        .fromTo(book,{x:()=>pw()*.19,y:()=>f.offsetHeight*.03,scale:.38},{y:()=>-f.offsetHeight*.55,duration:.8,ease:'power2.out'},'<.15')
-        .to([bk,fr],{y:()=>vh()*.6,opacity:0,duration:.8,ease:'power2.in'},'>-0.2')
-        .to(book,{x:()=>pw()*.5,y:0,scale:1,duration:1,ease:'power2.inOut'},'<.1')
-        .to(caps[0],{opacity:1,duration:.3},'<.6');
-      leaves.forEach((lf,i)=>{
-        const at='p'+i;
-        tl.addLabel(at,'+=.3');
-        tl.to(lf,{rotateY:180,duration:1,ease:'power2.inOut'},at);
-        if(i===0)tl.to(book,{x:0,duration:1,ease:'power2.inOut'},at);
-        tl.set(lf,{zIndex:20+i},at+'+=.5')
-          .to(caps[i],{opacity:0,duration:.25},at+'+=.2')
-          .to(caps[i+1],{opacity:1,duration:.3},at+'+=.6');
+    const stage=$('#profiles .pf-stage'),deck=$('#pfDeck'),slides=$$('.pf-slide',deck),tabs=$$('.pf-tab'),cap=$('#pfCap'),bar=$('#pfBar');
+    const N=slides.length,pos=slides.map((el,i)=>i+(+el.dataset.pf)*.6),last=pos[N-1];
+    const narrow=()=>innerWidth<=700;
+    const size=()=>{const w=deck.clientWidth,h=deck.clientHeight;deck.style.setProperty('--h',Math.min(narrow()?h*.42:h*.92,w*(narrow()?.92:.6)/1.7778)+'px')};
+    size();
+    const pr={p:0};let shown=-1;
+    const draw=()=>{
+      const p=pr.p,Hh=parseFloat(getComputedStyle(deck).getPropertyValue('--h')),W=Hh*1.7778,dir=H.dir==='rtl'?-1:1,V=narrow();
+      let best=0,bd=1e9;
+      slides.forEach((el,i)=>{
+        const d=pos[i]-p,a=Math.abs(d),s=Math.sign(d),a1=Math.min(a,1),a2=Math.max(a-1,0);
+        if(a<bd){bd=a;best=i}
+        if(V){
+          const y=s*Hh*(1.02*a1+.42*a2),z=-(120*a1+60*a2),rx=-s*16*a1,sc=1-.14*a1-.05*a2;
+          el.style.transform=`translate3d(0,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        }else{
+          const x=dir*s*W*(.6*a1+.14*a2),z=-(170*a1+70*a2),ry=-dir*s*34*a1,sc=1-.12*a1-.03*a2;
+          el.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        }
+        el.style.zIndex=1000-Math.round(a*20);
+        el.style.opacity=Math.max(0,Math.min(1,(V?2.6:3.4)-a)).toFixed(3);
+        el.style.setProperty('--dim',(a1*.5).toFixed(3));
       });
-      tl.to({},{duration:.5});
-    }
-    ScrollTrigger.create({animation:tl,trigger:stage,start:'top top',end:()=>'+='+vh()*k*tl.duration(),pin:true,scrub:1,invalidateOnRefresh:true});
-    gsap.from('.cover',{y:90,opacity:0,duration:1.1,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#covers',start:'top 88%'}});
+      if(best!==shown){
+        shown=best;const el=slides[best],j=+el.dataset.pf,P=PROS[j],k=+el.dataset.pg;
+        slides.forEach((x,i)=>x.classList.toggle('on',i===best));
+        tabs.forEach((t,i)=>{t.classList.toggle('on',i===j);t.setAttribute('aria-selected',i===j)});
+        cap.textContent=lang==='en'?`${P.nEn} — page ${k+1} of ${P.pages.length}`:`${P.n} — صفحة ${fa(k+1)} من ${fa(P.pages.length)}`;
+        const on=tabs[j];if(narrow()&&on)on.parentNode.scrollTo({left:on.offsetLeft-(on.parentNode.clientWidth-on.offsetWidth)/2,behavior:'smooth'});
+      }
+      bar.style.transform=`scaleX(${last?(p/last).toFixed(4):0})`;
+    };
+    const IN=.8,HOLD=.3,tl=gsap.timeline({paused:true}),at=[];
+    tl.fromTo(deck,{y:()=>vh()*.35,opacity:0},{y:0,opacity:1,duration:IN,ease:'power2.out'});
+    at.push(tl.duration());tl.to({},{duration:HOLD});
+    for(let i=1;i<N;i++){tl.to(pr,{p:pos[i],duration:pos[i]-pos[i-1],ease:'power2.inOut',onUpdate:draw});at.push(tl.duration());tl.to({},{duration:HOLD})}
+    draw();
+    const st=ScrollTrigger.create({animation:tl,trigger:stage,start:'top top',end:()=>'+='+vh()*(narrow()?.36:.4)*tl.duration(),pin:true,scrub:.8,invalidateOnRefresh:true,
+      onRefresh(){size();draw()}});
+    const goTo=i=>{const y=st.start+(at[i]+HOLD*.5)/tl.duration()*(st.end-st.start);lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:'smooth'})};
+    tabs.forEach((t,j)=>t.addEventListener('click',()=>goTo(slides.findIndex(x=>+x.dataset.pf===j))));
+    slides.forEach((el,i)=>el.addEventListener('click',()=>{if(!el.classList.contains('on'))goTo(i)}));
   }
 
   /* 4 — social: the folder tips over and the designs pour out into a drifting wall */
@@ -1082,27 +1102,28 @@ if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el
 <script>
 /* Lightbox: tap any real work image (identities, websites, profiles) to view it full-screen */
 (function(){
-  const SEL='.idc img, .win .frames img, .win-view>img, .fp img, #book img, .covers img';
+  const SEL='.idc img, .win .frames img, .win-view>img, .pf-slide img';
   const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
   lb.innerHTML='<div class="lb-top"><span class="lb-t"></span><button class="lb-x" aria-label="إغلاق">×</button></div><div class="lb-stage"><img alt=""></div><div class="lb-nav"><button class="lb-p" aria-label="السابق">‹</button><span class="lb-c"></span><button class="lb-n" aria-label="التالي">›</button></div>';
   document.body.appendChild(lb);
   const im=lb.querySelector('.lb-stage img'),st=lb.querySelector('.lb-stage'),t=lb.querySelector('.lb-t'),c=lb.querySelector('.lb-c');
   let list=[],k=0;
   function show(){const el=list[k];im.src=el.currentSrc||el.src;im.alt=el.alt||'';t.textContent=el.alt||'';c.textContent=list.length>1?(k+1)+' / '+list.length:'';lb.querySelector('.lb-nav').style.visibility=list.length>1?'visible':'hidden';st.classList.remove('big');st.scrollTo(0,0)}
-  function open(el){const g=el.closest('.idc,.win,.flip,#book,.covers>*')||el.parentNode;list=[...g.querySelectorAll('img')].filter(i=>!i.closest('.idc-brand')||i.classList.contains('idc-cov'));if(!list.length)list=[el];k=Math.max(0,list.indexOf(el));show();lb.classList.add('on');try{typeof lenis!=='undefined'&&lenis&&lenis.stop()}catch(e){}document.documentElement.style.overflow='hidden'}
+  function open(el){const sl=el.closest('.pf-slide');const g=el.closest('.idc,.win')||el.parentNode;list=sl?[...document.querySelectorAll('.pf-slide[data-pf="'+sl.dataset.pf+'"] img')]:[...g.querySelectorAll('img')].filter(i=>!i.closest('.idc-brand')||i.classList.contains('idc-cov'));if(!list.length)list=[el];k=Math.max(0,list.indexOf(el));show();lb.classList.add('on');try{typeof lenis!=='undefined'&&lenis&&lenis.stop()}catch(e){}document.documentElement.style.overflow='hidden'}
   function close(){lb.classList.remove('on');document.documentElement.style.overflow='';try{typeof lenis!=='undefined'&&lenis&&lenis.start()}catch(e){}}
   function go(d){k=(k+d+list.length)%list.length;show()}
   let sx=0,sy=0,moved=false;
   document.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;moved=false},true);
   document.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>10)moved=true},true);
-  document.addEventListener('click',e=>{if(lb.contains(e.target)||moved)return;const el=e.target.closest(SEL)||(e.target.closest('.idc-vis,.win-view,.fp')&&e.target.closest('.idc-vis,.win-view,.fp').querySelector('img:not(.idc-mark)'));if(!el||e.target.closest('a,button'))return;e.preventDefault();e.stopPropagation();open(el)},true);
+  document.addEventListener('click',e=>{if(lb.contains(e.target)||moved)return;const el=e.target.closest(SEL)||(e.target.closest('.idc-vis,.win-view,.pf-slide')&&e.target.closest('.idc-vis,.win-view,.pf-slide').querySelector('img:not(.idc-mark)'));if(!el||e.target.closest('a,button'))return;const ps=el.closest('.pf-slide');if(ps&&document.documentElement.classList.contains('m')&&!ps.classList.contains('on'))return;e.preventDefault();e.stopPropagation();open(el)},true);
   lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-p').onclick=()=>go(-1);lb.querySelector('.lb-n').onclick=()=>go(1);
   st.addEventListener('click',e=>{if(e.target===im)st.classList.toggle('big');else close()});
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
   let tx=0;st.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
   st.addEventListener('touchend',e=>{if(st.classList.contains('big')||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(dx<0?1:-1)},{passive:true});
-  const mark=()=>document.querySelectorAll('.idc-vis,.win-view,.fp,.covers img').forEach(x=>x.classList.add('zoomable'));
+  const mark=()=>document.querySelectorAll('.idc-vis,.win-view,html:not(.m) .pf-slide').forEach(x=>x.classList.add('zoomable'));
   addEventListener('load',()=>setTimeout(mark,800));
+  document.addEventListener('click',e=>{const t=e.target.closest('.pf-tab');if(!t||document.documentElement.classList.contains('m'))return;const f=document.querySelector('.pf-slide[data-pf="'+t.dataset.pf+'"]');f&&f.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
 })();
 </script>
 </body>
