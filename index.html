@@ -440,7 +440,9 @@ html:not(.m) .frames img+img{display:none}
   .clock{display:none}
   .mb-app{display:none}
   .desk{grid-template-columns:repeat(2,auto);gap:10px 28px}
-  .desk .folder{--fw:32vw}
+  .desk .folder{--fw:25vw}
+  .desk{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 12px!important}
+  .dlabel{font-size:13px}
   .sh p{font-size:15.5px}
   .idc-vis{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42fr) minmax(0,58fr);height:min(60vh,520px)}
   .idc-mock{gap:8px;padding:10px}
@@ -559,10 +561,9 @@ html:not(.m) .frames img+img{display:none}
   <div class="hero-in">
     <p class="kick"><span class="kdot"></span><span data-en="Noqta 360 · Portfolio">نقطة ٣٦٠ · معرض الأعمال</span></p>
     <h1 data-en="Our work">معرض أعمالنا</h1>
-    <p class="lead" data-en="Visual identities, websites, company profiles and social media design made for brands across Saudi Arabia and the region. Open a folder to begin.">هويات بصرية ومواقع إلكترونية وملفات تعريفية وتصاميم سوشيال ميديا صنعناها لعلامات تجارية في المملكة والمنطقة. افتح مجلدًا لتبدأ.</p>
+    <p class="lead" data-en="Visual identities, company profiles and social media design made for brands across Saudi Arabia and the region. Open a folder to begin.">هويات بصرية وملفات تعريفية وتصاميم سوشيال ميديا صنعناها لعلامات تجارية في المملكة والمنطقة. افتح مجلدًا لتبدأ.</p>
     <nav class="desk" id="desk" aria-label="مجلدات الأعمال"></nav>
     <p class="tap-hint" data-en="Tip: tap any work to view it full-screen">اضغط على أي عمل لعرضه بملء الشاشة</p>
-    <p class="hint" data-en="The work shown here is temporary sample content, to be replaced with Noqta 360's real projects.">الأعمال المعروضة هنا نماذج مؤقتة للتجربة، وستُستبدل بأعمال نقطة ٣٦٠ الفعلية.</p>
   </div>
 </section>
 
@@ -817,9 +818,13 @@ function tile(p,t){
   if(t.k==='pat')return `<div class="mk mk-pat" style="background:${p.c1}">${`<img src="${esc(p.sym)}" alt="">`.repeat(6)}</div>`;
   return `<div class="mk mk-lg" style="background:${p.c2}"><img src="${esc(p.logoD)}" alt=""></div>`;
 }
+/* قسم المواقع مخفي مؤقتًا: اجعلها true لإعادته كما كان */
+const SHOW_WEB=false;
 const DESK=[['identity','t-lilac','الهويات البصرية','Visual identities'],['websites','t-lime','المواقع الإلكترونية','Websites'],['profiles','t-graph','الملفات التعريفية','Company profiles'],['social','t-silver','تصاميم السوشيال ميديا','Social media']];
+if(!SHOW_WEB)DESK.splice(DESK.findIndex(d=>d[0]==='websites'),1);
 
 function render(){
+  if(!SHOW_WEB){$('#websites')?.remove();$('.mb-links a[href="#websites"]')?.remove()}
   CN.social[0]=Object.keys(POSTS).length;
   $('#desk').innerHTML=DESK.map(([k,t,ar,en])=>`<a class="ditem" href="#${k}">${folder(t,k,sheets(k))}<span class="dlabel" data-en="${en}">${ar}</span><span class="dcount" data-cnt="${k}"></span></a>`).join('');
   $$('[data-mf]').forEach(el=>{el.outerHTML=miniFolder(el.dataset.mf)});
@@ -835,9 +840,11 @@ function render(){
     <figcaption><b>${p.n}</b><span>${p.s?`<span data-en="${p.se}">${p.s}</span>${p.y?' · '+fa(p.y):''}`:`<span data-en="Visual identity">هوية بصرية</span>`}</span><span class="more"><span data-en="View project">عرض المشروع</span>${ARR}</span></figcaption></figure>`).join('');
 
   /* websites: captions + macOS windows with a full mock site inside */
+  if(SHOW_WEB){
   $('[data-id=webFolder]').outerHTML=folder('t-lime','websites','','webFolder');
   $('#webCaps').innerHTML=WEBS.map((w,i)=>`<div class="cap" style="order:${i*2}"><span class="cap-sec" data-en="${w.se}">${w.s}</span><h3>${w.n}</h3><p data-en="${esc(w.descEn)}">${w.desc}</p><ul class="tags">${w.tags.map((t,j)=>`<li data-en="${w.tagsEn[j]}">${t}</li>`).join('')}</ul>${w.url?`<a class="visit" href="${esc(w.url)}"><span data-en="Visit site">زيارة الموقع</span>${ARR}</a>`:`<span class="visit" aria-disabled="true"><span data-en="Visit site">زيارة الموقع</span>${ARR}</span>`}</div>`).join('');
   $('#webWins').innerHTML=WEBS.map((w,i)=>`<article class="win" style="order:${i*2+1}" aria-label="${w.n}"><div class="win-bar"><span class="tl"><i></i><i></i><i></i></span><span class="url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>${w.d}</span></div><div class="win-view">${w.frames?`<div class="frames">${w.frames.map(f=>img(f,w.n)).join('')}</div>`:w.shot?img(w.shot,w.n):site(w)}</div></article>`).join('');
+  }
 
   /* profiles: one presentation deck — every profile's chosen pages in a row, with a tab per profile */
   let si=0;
@@ -930,7 +937,7 @@ function build(){
 
   /* 2 — websites: dive into the folder, then windows rise in 3D and play their own site */
   {
-    const stage=$('#websites .web-stage'),dive=$('.web-dive',stage),f=$('#webFolder'),fr=$('.f-front',f);
+    if(SHOW_WEB){const stage=$('#websites .web-stage'),dive=$('.web-dive',stage),f=$('#webFolder'),fr=$('.f-front',f);
     const wins=$$('.win',stage),caps=$$('.cap',stage);
     gsap.set(wins,{y:innerHeight*1.05,rotateX:32,scale:.86,transformPerspective:1600});
     gsap.set(caps,{opacity:0,y:30});
@@ -954,7 +961,7 @@ function build(){
     });
     tl.to({},{duration:.3});
     ScrollTrigger.create({animation:tl,trigger:stage,start:'top top',end:()=>'+='+vh()*.52*tl.duration(),pin:true,scrub:1,invalidateOnRefresh:true});
-  }
+  }}
 
   /* 3 — profiles: a presentation deck — pages glide in 3D, the open page stays flat and large */
   {
@@ -990,8 +997,8 @@ function build(){
       }
       bar.style.transform=`scaleX(${last?(p/last).toFixed(4):0})`;
     };
-    const IN=.8,HOLD=.22,tl=gsap.timeline({paused:true}),at=[];
-    tl.fromTo(deck,{y:()=>vh()*.35,opacity:0},{y:0,opacity:1,duration:IN,ease:'power2.out'});
+    const IN=0,HOLD=.22,tl=gsap.timeline({paused:true}),at=[];
+    gsap.fromTo(deck,{y:120,opacity:0},{y:0,opacity:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:stage,start:'top 85%',end:'top 10%',scrub:true}});
     at.push(tl.duration());tl.to({},{duration:HOLD});
     for(let i=1;i<N;i++){tl.to(pr,{p:pos[i],duration:pos[i]-pos[i-1],ease:'power2.inOut',onUpdate:draw});at.push(tl.duration());tl.to({},{duration:HOLD})}
     draw();
