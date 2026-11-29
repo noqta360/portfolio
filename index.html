@@ -460,12 +460,14 @@ html:not(.m) .frames img+img{display:none}
 .pf-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pf-slide::after{content:"";position:absolute;inset:0;background:#0b0b0c;opacity:var(--dim,0);pointer-events:none;transition:opacity .2s}
 .pf-foot{display:grid;gap:16px;justify-items:center}
-.pf-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.pf-tab{display:flex;align-items:center;gap:12px;padding:7px 16px 7px 7px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:start;cursor:pointer;box-shadow:0 0 0 1px var(--line),0 10px 24px -18px rgba(17,17,19,.5);opacity:.62;transition:opacity .3s,box-shadow .3s,transform .3s}
-[dir=rtl] .pf-tab{padding:7px 7px 7px 16px}
+.pf-tabs{display:flex;flex-wrap:nowrap;justify-content:safe center;gap:10px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px 6px 8px}
+.pf-tabs::-webkit-scrollbar{display:none}
+.pf-tab{flex:none}
+.pf-tab{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:start;cursor:pointer;box-shadow:0 0 0 1px var(--line),0 10px 24px -18px rgba(17,17,19,.5);opacity:.62;transition:opacity .3s,box-shadow .3s,transform .3s}
+[dir=rtl] .pf-tab{padding:6px 6px 6px 14px}
 .pf-tab:hover{opacity:.9}
 .pf-tab.on{opacity:1;box-shadow:0 0 0 2px var(--ink),0 14px 30px -16px rgba(17,17,19,.55);transform:translateY(-2px)}
-.pf-th{width:78px;aspect-ratio:var(--ar);border-radius:8px;overflow:hidden;background:#141416;flex:none}
+.pf-th{width:56px;aspect-ratio:var(--ar);border-radius:8px;overflow:hidden;background:#141416;flex:none}
 .pf-th img{width:100%;height:100%;object-fit:cover;display:block}
 .pf-tx{display:grid;gap:2px;line-height:1.3}
 .pf-tx b{font-size:15px;font-weight:600}
@@ -715,10 +717,12 @@ const WEBS=[
 /* الملفات التعريفية: أضف ملفًا جديدًا بنفس الشكل؛ pages صور الصفحات المختارة بالترتيب، pg عدد صفحات الملف الكامل، ar نسبة عرض الصفحة إلى ارتفاعها */
 const PRO_DIR='assets/pro/';
 const PROS=[
- {n:'GIANT',nEn:'GIANT',s:'دراجات هوائية',se:'Bicycles',pg:20,ar:16/9,pages:Array.from({length:8},(_,i)=>`${PRO_DIR}giant/p${String(i+1).padStart(2,'0')}.jpg`)},
- {n:'حديد نور',nEn:'Nuor Steel',s:'صناعة الحديد',se:'Steel industry',pg:16,ar:16/9,pages:[1,2,4,5,6,8,12,14].map(i=>`assets/nuor/p-${String(i).padStart(2,'0')}.jpg`)},
- {n:'كونسيرا',nEn:'Consera',s:'مقاولات وتشطيب',se:'Contracting & fit-out',pg:27,ar:16/9,pages:Array.from({length:8},(_,i)=>`${PRO_DIR}consera/p${String(i+1).padStart(2,'0')}.jpg`)},
- {n:'Tersane Istanbul',nEn:'Tersane Istanbul',s:'تطوير عقاري',se:'Real estate development',pg:57,ar:1.5,pages:Array.from({length:8},(_,i)=>`${PRO_DIR}tersane/p${String(i+1).padStart(2,'0')}.jpg`)}
+ {n:'GIANT',nEn:'GIANT',s:'دراجات هوائية',se:'Bicycles',pg:20,ar:16/9,pages:Array.from({length:11},(_,i)=>`${PRO_DIR}giant/p${String(i+1).padStart(2,'0')}.jpg`)},
+ {n:'حديد نور',nEn:'Nuor Steel',s:'صناعة الحديد',se:'Steel industry',pg:16,ar:16/9,pages:[1,2,3,4,5,6,7,8,12,13,14].map(i=>`assets/nuor/p-${String(i).padStart(2,'0')}.jpg`)},
+ {n:'سمارت فيجن',nEn:'Smart Vision',s:'مقاولات وبنية تحتية',se:'Contracting & infrastructure',pg:21,ar:16/9,pages:Array.from({length:11},(_,i)=>`${PRO_DIR}smartvision/p${String(i+1).padStart(2,'0')}.jpg`)},
+ {n:'كونسيرا',nEn:'Consera',s:'مقاولات وتشطيب',se:'Contracting & fit-out',pg:27,ar:16/9,pages:Array.from({length:11},(_,i)=>`${PRO_DIR}consera/p${String(i+1).padStart(2,'0')}.jpg`)},
+ {n:'مصنع بأس الغربية',nEn:'Bas Al-Gharbiyyah',s:'منتجات الحديد',se:'Steel products',pg:13,ar:16/9,pages:Array.from({length:11},(_,i)=>`${PRO_DIR}bas/p${String(i+1).padStart(2,'0')}.jpg`)},
+ {n:'Tersane Istanbul',nEn:'Tersane Istanbul',s:'تطوير عقاري',se:'Real estate development',pg:57,ar:1.5,pages:Array.from({length:11},(_,i)=>`${PRO_DIR}tersane/p${String(i+1).padStart(2,'0')}.jpg`)}
 ];
 const BR=[
  {n:'قهوة سراج',a:'#2B1B14',b:'#F0D9B5',x:'#D08A3A',m:'drop',sc:'orbs',l:['صباحك يبدأ هنا','تحميص اليوم','قهوة مختصة بنكهة محلية']},
@@ -959,16 +963,16 @@ function build(){
         slides.forEach((x,i)=>x.classList.toggle('on',i===best));
         tabs.forEach((t,i)=>{t.classList.toggle('on',i===j);t.setAttribute('aria-selected',i===j)});
         cap.textContent=lang==='en'?`${P.nEn} — page ${k+1} of ${P.pages.length}`:`${P.n} — صفحة ${fa(k+1)} من ${fa(P.pages.length)}`;
-        const on=tabs[j];if(narrow()&&on)on.parentNode.scrollTo({left:on.offsetLeft-(on.parentNode.clientWidth-on.offsetWidth)/2,behavior:'smooth'});
+        const on=tabs[j];if(on&&on.parentNode.scrollWidth>on.parentNode.clientWidth+2)on.parentNode.scrollTo({left:on.offsetLeft-(on.parentNode.clientWidth-on.offsetWidth)/2,behavior:'smooth'});
       }
       bar.style.transform=`scaleX(${last?(p/last).toFixed(4):0})`;
     };
-    const IN=.8,HOLD=.3,tl=gsap.timeline({paused:true}),at=[];
+    const IN=.8,HOLD=.22,tl=gsap.timeline({paused:true}),at=[];
     tl.fromTo(deck,{y:()=>vh()*.35,opacity:0},{y:0,opacity:1,duration:IN,ease:'power2.out'});
     at.push(tl.duration());tl.to({},{duration:HOLD});
     for(let i=1;i<N;i++){tl.to(pr,{p:pos[i],duration:pos[i]-pos[i-1],ease:'power2.inOut',onUpdate:draw});at.push(tl.duration());tl.to({},{duration:HOLD})}
     draw();
-    const st=ScrollTrigger.create({animation:tl,trigger:stage,start:'top top',end:()=>'+='+vh()*(narrow()?.36:.4)*tl.duration(),pin:true,scrub:.8,invalidateOnRefresh:true,
+    const st=ScrollTrigger.create({animation:tl,trigger:stage,start:'top top',end:()=>'+='+vh()*(narrow()?.3:.33)*tl.duration(),pin:true,scrub:.8,invalidateOnRefresh:true,
       onRefresh(){size();draw()}});
     const goTo=i=>{const y=st.start+(at[i]+HOLD*.5)/tl.duration()*(st.end-st.start);lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:'smooth'})};
     tabs.forEach((t,j)=>t.addEventListener('click',()=>goTo(slides.findIndex(x=>+x.dataset.pf===j))));
