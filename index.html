@@ -367,6 +367,8 @@ html:not(.m) .frames img+img{display:none}
 .post{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;container-type:inline-size;flex:none}
 .post.sq{aspect-ratio:1}
 .post>img{width:100%;height:100%;object-fit:cover;display:block}
+.story .st-bg{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(18px) brightness(.55)}
+.story .st-fg{position:absolute;left:0;right:0;top:50%;width:100%;transform:translateY(-50%);display:block}
 .pt{position:absolute;inset:0;padding:8cqw;display:flex;flex-direction:column;gap:3cqw;background:var(--a);color:var(--b);overflow:hidden;text-align:right;direction:rtl}
 .pt h4{margin:0;font-size:12.5cqw;line-height:1.1;font-weight:700;position:relative}
 .pt p{margin:0;font-size:5cqw;line-height:1.55;opacity:.88;position:relative}
@@ -734,7 +736,19 @@ const BR=[
  {n:'نادي حركة',a:'#FF3B5C',b:'#FFF0F3',x:'#111111',m:'bars',sc:'dunes',l:['تمرين اليوم','٣٠ دقيقة فقط','ابدأ رحلتك الآن']},
  {n:'متجر لمسة',a:'#3B0764',b:'#F3E8FF',x:'#F472B6',m:'drop',sc:'orbs',l:['تشكيلة الشتاء','خصم ٣٠٪','تسوّق الآن']}
 ];
-const POST_IMGS=[]; /* صور منشورات حقيقية بالترتيب، تحلّ محل الرسوم المؤقتة */
+/* تصاميم السوشيال ميديا الحقيقية: f اسم الملف في assets/social، n اسم العميل */
+const SO='assets/social/';
+const POSTS={
+ 'dph-kidney':'dph','dph-heart':'dph','bft-offrez':'BFT','bft-coton':'BFT','bft-doux':'BFT',
+ 'nov-1200':'نوفيرس','nov-pebble':'نوفيرس','nov-x3':'نوفيرس','saf-jameed':'الصفصاف','saf-makdous':'الصفصاف',
+ 'con-brick':'كونسيرا','con-puzzle':'كونسيرا','sij-cbahi':'سجام','sij-floss':'سجام'};
+/* ترتيب الأعمدة: c2 و c4 تظهر على الجوال أيضًا، فكل تصميم فيهما يظهر مرة واحدة */
+const WALL={
+ c1:['nov-pebble','dph-kidney','saf-makdous','con-puzzle','bft-offrez','sij-cbahi'],
+ c2:['dph-kidney','bft-offrez','nov-1200','saf-jameed','con-brick','sij-floss'],
+ c4:['bft-doux','sij-cbahi','dph-heart','con-puzzle','nov-x3','saf-makdous'],
+ c5:['bft-coton','dph-heart','sij-floss','saf-jameed','bft-doux','nov-1200']};
+const STORIES=['nov-pebble','bft-coton','sij-floss'];
 
 /* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -798,7 +812,7 @@ function tile(p,t){
 const DESK=[['identity','t-lilac','الهويات البصرية','Visual identities'],['websites','t-lime','المواقع الإلكترونية','Websites'],['profiles','t-graph','الملفات التعريفية','Company profiles'],['social','t-silver','تصاميم السوشيال ميديا','Social media']];
 
 function render(){
-  CN.social[0]=4*6;
+  CN.social[0]=Object.keys(POSTS).length;
   $('#desk').innerHTML=DESK.map(([k,t,ar,en])=>`<a class="ditem" href="#${k}">${folder(t,k,sheets(k))}<span class="dlabel" data-en="${en}">${ar}</span><span class="dcount" data-cnt="${k}"></span></a>`).join('');
   $$('[data-mf]').forEach(el=>{el.outerHTML=miniFolder(el.dataset.mf)});
   $$('[data-cnt]').forEach(el=>{const k=el.dataset.cnt;el.textContent=cntAr(k);el.dataset.en=`${CN[k][0]} ${CN[k][3]}`});
@@ -824,8 +838,8 @@ function render(){
 
   /* social: four drifting columns + a phone playing stories */
   $('[data-id=soFolder]').outerHTML=folder('t-silver','social',sheets('social'),'soFolder');
-  let k=0;const col=(c,dir,cl)=>{let s='';for(let r=0;r<6;r++){const b=BR[(r*3+c*2)%BR.length],t=(r+c)%4,sq=(r+c)%5===2;s+=`<div class="post${sq?' sq':''}">${POST_IMGS[k]?img(POST_IMGS[k],b.n):post(b,t)}</div>`;k++;}return `<div class="col ${dir} ${cl}">${s}</div>`;};
-  const phone=`<div class="col ph c3"><div class="phone" aria-hidden="true"><div class="screen"><div class="island"></div><div class="bars"><i></i><i></i><i></i></div>${[3,0,6].map((i,j)=>`<div class="story s${j+1}">${story(BR[i])}</div>`).join('')}</div></div></div>`;
+  const col=(c,dir,cl)=>`<div class="col ${dir} ${cl}">${WALL[cl].map(f=>`<div class="post">${img(SO+f+'.jpg',POSTS[f])}</div>`).join('')}</div>`;
+  const phone=`<div class="col ph c3"><div class="phone" aria-hidden="true"><div class="screen"><div class="island"></div><div class="bars"><i></i><i></i><i></i></div>${STORIES.map((f,j)=>`<div class="story s${j+1}"><img class="st-bg" src="${SO+f}.jpg" alt=""><img class="st-fg" src="${SO+f}.jpg" alt=""></div>`).join('')}</div></div></div>`;
   $('#soWall').innerHTML=col(0,'up','c1')+col(1,'dn','c2')+phone+col(2,'up','c4')+col(3,'dn','c5');
 
   /* dock */
@@ -1106,14 +1120,14 @@ if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el
 <script>
 /* Lightbox: tap any real work image (identities, websites, profiles) to view it full-screen */
 (function(){
-  const SEL='.idc img, .win .frames img, .win-view>img, .pf-slide img';
+  const SEL='.idc img, .win .frames img, .win-view>img, .pf-slide img, .so-wall .post img';
   const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
   lb.innerHTML='<div class="lb-top"><span class="lb-t"></span><button class="lb-x" aria-label="إغلاق">×</button></div><div class="lb-stage"><img alt=""></div><div class="lb-nav"><button class="lb-p" aria-label="السابق">‹</button><span class="lb-c"></span><button class="lb-n" aria-label="التالي">›</button></div>';
   document.body.appendChild(lb);
   const im=lb.querySelector('.lb-stage img'),st=lb.querySelector('.lb-stage'),t=lb.querySelector('.lb-t'),c=lb.querySelector('.lb-c');
   let list=[],k=0;
   function show(){const el=list[k];im.src=el.currentSrc||el.src;im.alt=el.alt||'';t.textContent=el.alt||'';c.textContent=list.length>1?(k+1)+' / '+list.length:'';lb.querySelector('.lb-nav').style.visibility=list.length>1?'visible':'hidden';st.classList.remove('big');st.scrollTo(0,0)}
-  function open(el){const sl=el.closest('.pf-slide');const g=el.closest('.idc,.win')||el.parentNode;list=sl?[...document.querySelectorAll('.pf-slide[data-pf="'+sl.dataset.pf+'"] img')]:[...g.querySelectorAll('img')].filter(i=>!i.closest('.idc-brand')||i.classList.contains('idc-cov'));if(!list.length)list=[el];k=Math.max(0,list.indexOf(el));show();lb.classList.add('on');try{typeof lenis!=='undefined'&&lenis&&lenis.stop()}catch(e){}document.documentElement.style.overflow='hidden'}
+  function open(el){const sl=el.closest('.pf-slide');if(el.closest('.so-wall')){const seen=new Set();list=[...document.querySelectorAll('.so-wall .post img')].filter(i=>i.offsetParent&&!seen.has(i.src)&&seen.add(i.src));k=Math.max(0,list.findIndex(i=>i.src===el.src));show();lb.classList.add('on');try{typeof lenis!=='undefined'&&lenis&&lenis.stop()}catch(e){}document.documentElement.style.overflow='hidden';return}const g=el.closest('.idc,.win')||el.parentNode;list=sl?[...document.querySelectorAll('.pf-slide[data-pf="'+sl.dataset.pf+'"] img')]:[...g.querySelectorAll('img')].filter(i=>!i.closest('.idc-brand')||i.classList.contains('idc-cov'));if(!list.length)list=[el];k=Math.max(0,list.indexOf(el));show();lb.classList.add('on');try{typeof lenis!=='undefined'&&lenis&&lenis.stop()}catch(e){}document.documentElement.style.overflow='hidden'}
   function close(){lb.classList.remove('on');document.documentElement.style.overflow='';try{typeof lenis!=='undefined'&&lenis&&lenis.start()}catch(e){}}
   function go(d){k=(k+d+list.length)%list.length;show()}
   let sx=0,sy=0,moved=false;
@@ -1125,7 +1139,7 @@ if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
   let tx=0;st.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
   st.addEventListener('touchend',e=>{if(st.classList.contains('big')||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(dx<0?1:-1)},{passive:true});
-  const mark=()=>document.querySelectorAll('.idc-vis,.win-view,html:not(.m) .pf-slide').forEach(x=>x.classList.add('zoomable'));
+  const mark=()=>document.querySelectorAll('.idc-vis,.win-view,html:not(.m) .pf-slide,.so-wall .post').forEach(x=>x.classList.add('zoomable'));
   addEventListener('load',()=>setTimeout(mark,800));
   document.addEventListener('click',e=>{const t=e.target.closest('.pf-tab');if(!t||document.documentElement.classList.contains('m'))return;const f=document.querySelector('.pf-slide[data-pf="'+t.dataset.pf+'"]');f&&f.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
 })();
