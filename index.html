@@ -503,7 +503,10 @@ html:not(.m) .frames img+img{display:none}
   .m .pf-stage{padding:66px 0 96px;gap:12px}
   .m .pf-head h2{font-size:30px}
   .m .pf-head .mf{display:none}
-  .m .pf-deck{overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+  .m .pf-deck{overflow:hidden;perspective:none}
+  .m .pf-deck::before,.m .pf-deck::after{content:"";position:absolute;left:0;right:0;height:12%;z-index:2000;pointer-events:none}
+  .m .pf-deck::before{top:0;background:linear-gradient(var(--paper,#fff),transparent)}
+  .m .pf-deck::after{bottom:0;background:linear-gradient(transparent,var(--paper,#fff))}
   .pf-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:100%;padding:4px 4vw 6px;scroll-snap-type:x proximity}
   .pf-tabs::-webkit-scrollbar{display:none}
   .pf-tab{flex:none;scroll-snap-align:center;gap:9px;padding:5px 12px 5px 5px;border-radius:13px}
@@ -517,7 +520,10 @@ html:not(.m) .frames img+img{display:none}
 
 
 @media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
-  .m .pf-deck{overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+  .m .pf-deck{overflow:hidden;perspective:none}
+  .m .pf-deck::before,.m .pf-deck::after{content:"";position:absolute;left:0;right:0;height:12%;z-index:2000;pointer-events:none}
+  .m .pf-deck::before{top:0;background:linear-gradient(var(--paper,#fff),transparent)}
+  .m .pf-deck::after{bottom:0;background:linear-gradient(transparent,var(--paper,#fff))}
 }
 
 .pf-slide[hidden]{display:none!important}
@@ -834,7 +840,15 @@ const SHOW_WEB=false;
 const DESK=[['identity','t-lilac','الهويات البصرية','Visual identities'],['websites','t-lime','المواقع الإلكترونية','Websites'],['profiles','t-graph','الملفات التعريفية','Company profiles'],['social','t-silver','تصاميم السوشيال ميديا','Social media']];
 if(!SHOW_WEB)DESK.splice(DESK.findIndex(d=>d[0]==='websites'),1);
 
+/* phones: lighter copies of identity and profile images (full size stays for the viewer via data-full) */
+const PHONE=matchMedia('(max-width:700px)').matches;
+const PH=h=>h.replace(/(src|data-src)="(assets\/(?:ids|nuor|madar|pro\/[a-z]+))\/([^"\/]+)"/g,(m,a,d,f)=>`${a}="${d}/m/${f}" data-full="${d}/${f}"`).replace(/url\('(assets\/(?:ids|nuor|madar|pro\/[a-z]+))\/([^'\/]+)'\)/g,"url('$1/m/$2')");
 function render(){
+  const _ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),_oh=Object.getOwnPropertyDescriptor(Element.prototype,'outerHTML');
+  if(PHONE){Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get:_ih.get,set(v){_ih.set.call(this,PH(String(v)))}});Object.defineProperty(Element.prototype,'outerHTML',{configurable:true,get:_oh.get,set(v){_oh.set.call(this,PH(String(v)))}})}
+  try{render_()}finally{if(PHONE){Object.defineProperty(Element.prototype,'innerHTML',_ih);Object.defineProperty(Element.prototype,'outerHTML',_oh)}}
+}
+function render_(){
   if(!SHOW_WEB){$('#websites')?.remove();$('.mb-links a[href="#websites"]')?.remove()}
   CN.social[0]=Object.keys(POSTS).length;
   $('#desk').innerHTML=DESK.map(([k,t,ar,en])=>`<a class="ditem" href="#${k}">${folder(t,k,sheets(k))}<span class="dlabel" data-en="${en}">${ar}</span><span class="dcount" data-cnt="${k}"></span></a>`).join('');
@@ -988,12 +1002,12 @@ function build(){
       slides.forEach((el,i)=>{
         const d=pos[i]-p,a=Math.abs(d),s=Math.sign(d),a1=Math.min(a,1),a2=Math.max(a-1,0);
         if(a<bd){bd=a;best=i}
-        const near=a<3.6;if(el.hidden===near)el.hidden=!near;const im=el.firstElementChild;
-        if(a<4.5&&!im.getAttribute('src'))im.src=im.dataset.src;else if(a>9&&im.getAttribute('src'))im.removeAttribute('src');
+        const near=a<(V?2.4:3.6);if(el.hidden===near)el.hidden=!near;const im=el.firstElementChild;
+        if(a<(V?2.6:4.5)&&!im.getAttribute('src'))im.src=im.dataset.src;else if(a>(V?4.5:9)&&im.getAttribute('src'))im.removeAttribute('src');
         if(!near)return;
         if(V){
           const y=s*Hh*(1.02*a1+.42*a2),z=-(120*a1+60*a2),rx=-s*16*a1,sc=1-.14*a1-.05*a2;
-          el.style.transform=`translate3d(0,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          el.style.transform=`translate(0,${y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
         }else{
           const x=dir*s*W*(.6*a1+.14*a2),z=-(170*a1+70*a2),ry=-dir*s*34*a1,sc=1-.12*a1-.03*a2;
           el.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
